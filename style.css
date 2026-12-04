@@ -305,7 +305,8 @@ body.night .stars { opacity: 1; }
   --dn-size: 220px;
 
   position: absolute; top: -1.5%; left: 50%;
-  transform: translateX(-50%) scale(1);
+  transform: translateX(-50%) scale(1.1);
+  transform-origin: 50% calc(var(--dn-size) * 0.03);
   transition: transform 0.25s ease;
   width: var(--dn-size);
   height: calc(var(--dn-size) * 0.55); /* how much of it pokes down */
@@ -317,7 +318,7 @@ body.night .stars { opacity: 1; }
 
 .dn-mount:has(button:hover),
 .dn-mount:has(button:focus-visible) {
-  transform: translateX(-50%) scale(1.09);
+  transform: translateX(-50%) scale(1.2);
 }
 
 .dn-indicator {

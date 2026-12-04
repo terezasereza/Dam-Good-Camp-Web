@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dam Good Camp | Links</title>
+<meta name="description" content="All the links for Dam Good Camp, a chaotic beaver management co-op. Play the free demo and follow the camp." />
+
+<meta property="og:title" content="Dam Good Camp | Links" />
+<meta property="og:description" content="Play the free demo and follow the camp." />
+<meta property="og:image" content="https://damgoodcamp.com/images/beaver1.png" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://damgoodcamp.com/linktree" />
+<link rel="canonical" href="https://damgoodcamp.com/linktree" />
+
+<link rel="icon" href="../images/icon.png" type="image/png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+
+<!-- Reuse the main site styles (colors, fonts, night mode) -->
+<link rel="stylesheet" href="../style.css?v=2" />
+
+<style>
+  /* ---------- linktree only ---------- */
+  .lt-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 130px 18px 56px;
+    background:
+      radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--amber) 28%, transparent), transparent 55%),
+      var(--bg);
+    transition: background 0.6s ease;
+  }
+
+  .lt-card {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    padding: 40px 22px 26px;
+    background: var(--card-bg);
+    border: 3px solid var(--bark);
+    border-radius: 6px;
+    box-shadow: 8px 8px 0 var(--bark);
+    text-align: center;
+    transition: background 0.6s ease, box-shadow 0.6s ease;
+  }
+  body.night .lt-card {
+    border-color: var(--night-amber);
+    box-shadow: 8px 8px 0 var(--night-amber-shadow);
+  }
+
+  /* lanyard slot, same as the crew badges */
+  .lt-card::before {
+    content: "";
+    position: absolute;
+    top: 12px; left: 50%;
+    width: 64px; height: 12px;
+    transform: translateX(-50%);
+    background: var(--bg);
+    border: 3px solid var(--bark);
+    border-radius: 999px;
+  }
+  body.night .lt-card::before { border-color: var(--night-amber); }
+
+  .lt-logo {
+    display: block;
+    width: min(300px, 80%);
+    height: auto;
+    margin: 6px auto 12px;
+  }
+
+  .lt-tag {
+    font-size: 1.1rem;
+    opacity: 0.85;
+    max-width: 34ch;
+    margin: 0 auto 22px;
+  }
+
+  .lt-links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .lt-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 16px;
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    font-weight: 800;
+    text-align: left;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--bg);
+    border: 3px solid var(--bark);
+    border-radius: 10px;
+    box-shadow: 0 4px 0 var(--bark);
+    cursor: pointer;
+    width: 100%;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.4s ease;
+  }
+  .lt-btn:hover, .lt-btn:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 0 var(--bark);
+  }
+  .lt-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--bark);
+  }
+  body.night .lt-btn {
+    border-color: var(--night-amber);
+    box-shadow: 0 4px 0 var(--night-amber-shadow);
+  }
+  body.night .lt-btn:hover, body.night .lt-btn:focus-visible {
+    box-shadow: 0 7px 0 var(--night-amber-shadow);
+  }
+  body.night .lt-btn:active { box-shadow: 0 2px 0 var(--night-amber-shadow); }
+
+  /* main call to action */
+  .lt-btn-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 1.35rem;
+  }
+
+  .lt-icon {
+    flex-shrink: 0;
+    width: 42px; height: 42px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+  }
+  .lt-icon img { width: 26px; height: 26px; object-fit: contain; display: block; }
+  .lt-emoji { font-size: 1.4rem; line-height: 1; }
+
+  .lt-label { flex: 1; }
+  .lt-sub { display: block; font-size: 0.9rem; font-weight: 400; opacity: 0.8; line-height: 1.2; }
+
+  .lt-heading {
+    margin: 26px 0 -2px;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+    opacity: 0.8;
+  }
+
+  .lt-footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 3px dashed var(--bark);
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+  body.night .lt-footer { border-top-color: var(--night-amber); }
+  .lt-footer img { display: block; width: 64px; height: 64px; object-fit: contain; margin: 0 auto 8px; }
+
+  /* day / night wheel hangs from the top edge, like on the main page */
+  .lt-wheel {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 0;
+    z-index: 10;
+  }
+  .lt-wheel .dn-mount { --dn-size: 180px; top: -7px; }
+
+  @media (max-width: 400px) {
+    .lt-btn { font-size: 1.1rem; padding: 9px 12px; }
+    .lt-btn-primary { font-size: 1.2rem; }
+  }
+</style>
+
+<!-- MailerLite Universal -->
+<script>
+    (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+    .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+    n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+    (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+    ml('account', '2625508');
+</script>
+<!-- End MailerLite Universal -->
+</head>
+<body>
+
+<script>
+  window.DN_FALLBACK_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><circle cx="80" cy="80" r="79" fill="#FBF3E4"/><path d="M2 80 A78 78 0 0 1 158 80 Z" fill="#211B42"/><path d="M2 80 A78 78 0 0 0 158 80 Z" fill="#E2A33D"/><circle cx="80" cy="44" r="19" fill="#A793EE"/><circle cx="88" cy="38" r="16" fill="#211B42"/><circle cx="80" cy="118" r="21" fill="#FBF3E4"/></svg>');
+</script>
+
+<div class="lt-wheel">
+  <div class="dn-mount">
+    <button class="dn-indicator" id="dnIndicator" type="button" aria-pressed="false" aria-label="Toggle day and night">
+      <img class="dn-circle" id="dnCircle"
+           src="../images/day-night-circle.webp"
+           onerror="this.onerror=null;this.src=window.DN_FALLBACK_IMG;"
+           alt="" />
+      <span class="dn-arrow dn-arrow-day"></span>
+      <span class="dn-arrow dn-arrow-night"></span>
+    </button>
+  </div>
+</div>
+
+<main class="lt-page">
+  <div class="lt-card">
+
+    <img class="lt-logo" src="../images/logos/dgc-logo-nobg.webp" alt="Dam Good Camp" />
+    <p class="lt-tag">A chaotic beaver co-op. Two beavers run (mostly ruin) a summer campsite.</p>
+
+    <div class="lt-links">
+
+      <a class="lt-btn lt-btn-primary" href="https://bethkux.itch.io/dam-good-camp" target="_blank" rel="noopener">
+        <span class="lt-icon"><img src="../images/socials/itchio.png" alt="" /></span>
+        <span class="lt-label">Play the free demo
+          <span class="lt-sub">On itch.io</span>
+        </span>
+      </a>
+
+      <button class="lt-btn ml-onclick-form" onclick="ml('show', 'CblnSc', true)" type="button">
+        <span class="lt-icon"><span class="lt-emoji" aria-hidden="true">🔔</span></span>
+        <span class="lt-label">Get camp updates
+          <span class="lt-sub">Join the mailing list</span>
+        </span>
+      </button>
+
+      <a class="lt-btn" href="https://discord.gg/FZ5Z9SNVNv" target="_blank" rel="noopener noreferrer">
+        <span class="lt-icon"><img src="../images/socials/discord.png" alt="" /></span>
+        <span class="lt-label">Discord</span>
+      </a>
+
+      <a class="lt-btn" href="https://www.youtube.com/@TeamRupicapra" target="_blank" rel="noopener noreferrer">
+        <span class="lt-icon"><img src="../images/socials/youtube.png" alt="" /></span>
+        <span class="lt-label">YouTube</span>
+      </a>
+
+      <a class="lt-btn" href="https://www.instagram.com/damgoodcamp" target="_blank" rel="noopener noreferrer">
+        <span class="lt-icon"><img src="../images/socials/instagram.png" alt="" /></span>
+        <span class="lt-label">Instagram</span>
+      </a>
+
+      <a class="lt-btn" href="https://www.tiktok.com/@damgoodcamp" target="_blank" rel="noopener noreferrer">
+        <span class="lt-icon"><img src="../images/socials/tiktok.png" alt="" /></span>
+        <span class="lt-label">TikTok</span>
+      </a>
+
+      <a class="lt-btn" href="https://bsky.app/profile/teamrupicapra.bsky.social" target="_blank" rel="noopener noreferrer">
+        <span class="lt-icon"><img src="../images/socials/bluesky.png" alt="" /></span>
+        <span class="lt-label">Bluesky</span>
+      </a>
+
+      <p class="lt-heading">More</p>
+
+      <a class="lt-btn" href="../">
+        <span class="lt-icon"><img src="../images/icon-circle.png" alt="" /></span>
+        <span class="lt-label">Official website</span>
+      </a>
+
+      <a class="lt-btn" href="mailto:contact@damgoodcamp.com">
+        <span class="lt-icon"><img src="../images/socials/mail.png" alt="" /></span>
+        <span class="lt-label">Contact us</span>
+      </a>
+
+    </div>
+
+    <div class="lt-footer">
+      <img src="../images/logos/RUPICAPRA-LOGO-round-beigefill-black_textless.png" alt="Team Rupicapra logo" />
+      Dam Good Camp &copy; 2026 Team Rupicapra
+    </div>
+
+  </div>
+</main>
+
+<script>
+  (function () {
+    var body = document.body;
+    var indicator = document.getElementById('dnIndicator');
+    var circleEl = document.getElementById('dnCircle');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function setNight(isNight) {
+      body.classList.toggle('night', isNight);
+      indicator.setAttribute('aria-pressed', String(isNight));
+    }
+
+    function easeOut(t) { return 1 - (1 - t) * (1 - t); }
+    function easeIn(t) { return t * t; }
+
+    function tween(from, to, duration, easing, onUpdate) {
+      return new Promise(function (resolve) {
+        var start = performance.now();
+        function frame(now) {
+          var t = Math.min(1, (now - start) / duration);
+          onUpdate(from + (to - from) * easing(t));
+          if (t < 1) requestAnimationFrame(frame);
+          else resolve();
+        }
+        requestAnimationFrame(frame);
+      });
+    }
+
+    var rotation = 0;
+    function applyCircle() { circleEl.style.transform = 'rotate(' + rotation + 'deg)'; }
+
+    async function flipCircle() {
+      var start = rotation;
+      var target = start + 180;
+      if (reduceMotion) { rotation = target; applyCircle(); return; }
+      await tween(start, start - 18, 200, easeOut, function (v) { rotation = v; applyCircle(); });
+      await tween(rotation, target + 22, 300, easeIn, function (v) { rotation = v; applyCircle(); });
+      await tween(rotation, target, 180, easeOut, function (v) { rotation = v; applyCircle(); });
+    }
+
+    // same rule as the main site: night from 20:00 to 07:00
+    var h = new Date().getHours();
+    var startNight = h >= 20 || h < 7;
+    setNight(startNight);
+    if (startNight) { rotation = 180; applyCircle(); }
+
+    indicator.addEventListener('click', function () {
+      setNight(!body.classList.contains('night'));
+      flipCircle();
+    });
+  })();
+</script>
+
+</body>
+</html>
