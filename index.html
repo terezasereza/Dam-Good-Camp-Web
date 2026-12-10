@@ -61,11 +61,18 @@
     <img src="images/logos/dgc-logo-plankbg.webp" alt="Dam Good Camp" />
   </a>
   <nav class="topnav" aria-label="Page sections">
-    <a href="#screens">Screens</a>
-    <a href="#trailer">Trailer</a>
-    <a href="#crew">Crew</a>
+    <a href="#screens" data-i18n="nav.screens">Screens</a>
+    <a href="#trailer" data-i18n="nav.trailer">Trailer</a>
+    <a href="#crew" data-i18n="nav.crew">Crew</a>
   </nav>
-  <a class="btn btn-small" href="https://bethkux.itch.io/dam-good-camp" target="_blank" rel="noopener">Try the demo</a>
+  <div class="topbar-actions">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button class="lang-btn" type="button" data-lang="cs" aria-pressed="false">CS</button>
+      <button class="lang-btn" type="button" data-lang="sk" aria-pressed="false">SK</button>
+    </div>
+    <a class="btn btn-small" href="https://bethkux.itch.io/dam-good-camp" target="_blank" rel="noopener" data-i18n="nav.demo">Try the demo</a>
+  </div>
 </header>
 
 <main id="main">
@@ -89,23 +96,23 @@
 
     <div class="hero-copy">
       <h1 class="hero-title"><img src="images/logos/dgc-logo-nobg.webp" alt="Dam Good Camp" /></h1>
-      <!-- <p class="hero-tag">
+      <!-- <p class="hero-tag" data-i18n="hero.tag">
         A chaotic management co-op game where two beavers ruin... er, run a summer
         campsite. Gather materials, patch up the place, and keep every guest smiling.
       </p> -->
       <div class="hero-ctas">
-        <button class="btn btn-primary ml-onclick-form" onclick="ml('show', 'CblnSc', true)" type="button">
+        <button class="btn btn-primary ml-onclick-form" onclick="ml('show', 'CblnSc', true)" type="button" data-i18n="hero.updates">
           Get camp updates
         </button>
-        <a class="btn btn-ghost" href="#trailer">Watch the trailer</a>
+        <a class="btn btn-ghost" href="#trailer" data-i18n="hero.trailer">Watch the trailer</a>
       </div>
     </div>
   </section>
 
   <!-- SCREENSHOTS -->
   <section class="screens" id="screens">
-    <h2>A Look Around Camp</h2>
-    <p class="section-intro">A few snapshots from around the site.</p>
+    <h2 data-i18n="screens.title">A Look Around Camp</h2>
+    <p class="section-intro" data-i18n="screens.intro">A few snapshots from around the site.</p>
 
     <div class="screens-zigzag">
       <div class="screen-frame">
@@ -125,7 +132,7 @@
 
   <!-- TRAILER -->
   <section class="trailer" id="trailer">
-    <h2>Watch the Chaos Unfold...</h2>
+    <h2 data-i18n="trailer.title">Watch the Chaos Unfold...</h2>
     <div class="video-frame">
       <iframe
         src="https://www.youtube.com/embed/uIphM0PXrMM?si=cCyERBexrgXcXnIf"
@@ -139,43 +146,43 @@
 
   <!-- CREW -->
   <section class="crew" id="crew">
-    <h2>Who's Behind the Dam</h2>
-    <p class="section-intro">Made by five students. Let us introduce ourselves!</p>
+    <h2 data-i18n="crew.title">Who's Behind the Dam</h2>
+    <p class="section-intro" data-i18n="crew.intro">Made by five students. Let us introduce ourselves!</p>
 
     <div class="crew-zigzag">
       <a class="crew-card" href="https://terezavalkova.cargo.site" target="_blank" rel="noopener">
         <span class="crew-photo"><img src="images/crew/crew-tereza.webp" alt="" onerror="this.style.display='none'" /></span>
         <span class="crew-text">
           <span class="crew-name">Tereza Válková</span>
-          <span class="crew-role">Lead design, art direction, environment art</span>
+          <span class="crew-role" data-i18n="role.tereza">Lead design, art direction, environment art</span>
         </span>
       </a>
       <a class="crew-card" href="https://s77tosemi.itch.io" target="_blank" rel="noopener">
         <span class="crew-photo"><img src="images/crew/crew-vojtech-k.webp" alt="" onerror="this.style.display='none'" /></span>
         <span class="crew-text">
           <span class="crew-name">Vojtěch Kudibal</span>
-          <span class="crew-role">Programming, music &amp; sound design</span>
+          <span class="crew-role" data-i18n="role.vojtech-k">Programming, music &amp; sound design</span>
         </span>
       </a>
       <a class="crew-card" href="https://bethkux.itch.io" target="_blank" rel="noopener">
         <span class="crew-photo"><img src="images/crew/crew-alzbeta.webp" alt="" onerror="this.style.display='none'" /></span>
         <span class="crew-text">
           <span class="crew-name">Alžbeta Kulichová</span>
-          <span class="crew-role">Gameplay &amp; UI programming</span>
+          <span class="crew-role" data-i18n="role.alzbeta">Gameplay &amp; UI programming</span>
         </span>
       </a>
       <a class="crew-card" href="https://vojtog.itch.io" target="_blank" rel="noopener">
         <span class="crew-photo"><img src="images/crew/crew-vojtech-g.webp" alt="" onerror="this.style.display='none'" /></span>
         <span class="crew-text">
           <span class="crew-name">Vojtech Gáborík</span>
-          <span class="crew-role">Graphics programming</span>
+          <span class="crew-role" data-i18n="role.vojtech-g">Graphics programming</span>
         </span>
       </a>
       <a class="crew-card" href="https://itch.io/profile/e-liker" target="_blank" rel="noopener">
         <span class="crew-photo"><img src="images/crew/crew-eliska.webp" alt="" onerror="this.style.display='none'" /></span>
         <span class="crew-text">
           <span class="crew-name">Eliška Kerbachová</span>
-          <span class="crew-role">Character art &amp; animation</span>
+          <span class="crew-role" data-i18n="role.eliska">Character art &amp; animation</span>
         </span>
       </a>
     </div>
@@ -214,6 +221,7 @@
   <p class="footer-copyright">Dam Good Camp Copyright &copy; 2026 Team Rupicapra</p>
 </footer>
 
+<script src="i18n.js"></script>
 <script src="script.js?v=2"></script>
 </body>
 </html>
