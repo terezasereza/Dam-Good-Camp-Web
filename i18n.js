@@ -59,7 +59,7 @@ const I18N = {
 };
 
 (function () {
-  const buttons = document.querySelectorAll('.lang-btn');
+  const selector = document.querySelector('.lang-select');
   const fallback = navigator.language.toLowerCase().startsWith('cs') ? 'cs' : 'en';
 
   function getSaved() {
@@ -73,10 +73,10 @@ const I18N = {
       const text = I18N[lang][el.dataset.i18n];
       if (text) el.textContent = text;
     });
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    selector.value = lang;
     try { localStorage.setItem('lang', lang); } catch (e) {}
   }
 
-  buttons.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  selector.addEventListener('change', () => setLang(selector.value));
   setLang(getSaved() || fallback);
 })();

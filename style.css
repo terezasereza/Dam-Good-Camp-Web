@@ -188,7 +188,9 @@ section { max-width: 1080px; margin: 0 auto; padding: 50px 24px; }
 @media (max-width: 680px) {
   .topnav { display: none; }
   .topbar { gap: 12px; padding: 12px 16px; }
-  .brand img { height: 40px; max-width: 150px; }
+  .brand { min-width: 0; }
+  .brand img { height: 40px; max-width: clamp(90px, 32vw, 150px); }
+  .topbar-actions { gap: 8px; }
   .topbar .btn-small {
     flex-shrink: 0;
     white-space: nowrap;
@@ -197,22 +199,25 @@ section { max-width: 1080px; margin: 0 auto; padding: 50px 24px; }
 }
 
 .topbar-actions { display: flex; align-items: center; gap: 12px; }
-.lang-switch { display: flex; gap: 4px; }
-.lang-btn {
+.lang-select {
+  width: 62px;
   font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 800;
-  padding: 6px 10px;
+  padding: 6px 20px 6px 8px;
   border-radius: 8px;
   border: 2px solid var(--card-border);
-  background: transparent;
+  background-color: var(--bg);
   color: var(--ink);
   cursor: pointer;
 }
-.lang-btn[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--accent-ink);
-  border-color: transparent;
+
+@media (max-width: 380px) {
+  .topbar { gap: 8px; padding: 10px 12px; }
+  .brand img { max-width: clamp(80px, 28vw, 100px); }
+  .topbar-actions { gap: 6px; }
+  .topbar .btn-small { padding: 6px 8px; font-size: 0.95rem; }
+  .lang-select { width: 58px; padding: 6px 18px 6px 6px; font-size: 0.9rem; }
 }
 
 .hero {
