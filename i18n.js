@@ -48,7 +48,7 @@ const I18N = {
     'screens.title': 'Pozrite sa po kempe',
     'screens.intro': 'Pár momentiek z kempu.',
     'trailer.title': 'Sledujte, ako chaos vypuká...',
-    'crew.title': 'Kdo stojí za priehradou',
+    'crew.title': 'Kto stojí za priehradou',
     'crew.intro': 'Vytvorilo peť študentov. Poďme sa predstaviť!',
     'role.tereza': 'Hlavný design, umelecké vedenie, prostredie',
     'role.vojtech-k': 'Programovanie, hudba a zvuk',
