@@ -165,8 +165,7 @@ section { max-width: 1080px; margin: 0 auto; padding: 50px 24px; }
   position: sticky; top: 0; z-index: 50;
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
   padding: 14px 24px;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(8px);
+  background: var(--bg);
   border-bottom: 1px solid var(--card-border);
 }
 .brand {
@@ -545,7 +544,7 @@ body.night .video-frame { border-color: var(--night-amber); box-shadow: 0 10px 0
   margin-top: 30px;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 24px;
   padding-bottom: 20px;
 }
 
@@ -554,7 +553,7 @@ body.night .video-frame { border-color: var(--night-amber); box-shadow: 0 10px 0
   position: relative;
   display: flex;
   flex-direction: column;
-  width: 340px;
+  width: 320px;
   max-width: 88%;
   padding: 34px 14px 16px;
   text-decoration: none;
@@ -630,15 +629,18 @@ body.night .crew-card:hover, body.night .crew-card:focus-visible { box-shadow: 1
 
 /* stagger the badges so the zigzag interlocks */
 @media (min-width: 760px) {
-  .crew-card { width: 360px; }
-  .crew-zigzag { gap: 0; }
-  .crew-zigzag .crew-card:nth-child(n+2) { margin-top: -130px; }
+  .crew-card { width: 320px; }
+  .crew-zigzag {
+    --crew-y-offset: -180px;
+    gap: 0;
+  }
+  .crew-zigzag .crew-card:nth-child(n+2) { margin-top: var(--crew-y-offset); }
   .crew-zigzag .crew-card:nth-child(odd)  { margin-left: 4%; }
   .crew-zigzag .crew-card:nth-child(even) { margin-right: 4%; }
 }
 
 @media (max-width: 759px) {
-  .crew-card { width: 300px; max-width: 86%; }
+  .crew-card { width: 280px; max-width: 86%; }
 }
 
 .site-footer {
