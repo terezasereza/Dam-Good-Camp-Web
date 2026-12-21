@@ -25,19 +25,50 @@
 <style>
   /* ---------- linktree only ---------- */
   .lt-page {
+    position: relative;
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 130px 18px 56px;
-    background:
-      radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--amber) 28%, transparent), transparent 55%),
-      var(--bg);
-    transition: background 0.6s ease;
+    overflow: hidden;
+  }
+
+  .lt-page::before,
+  .lt-page::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    pointer-events: none;
+  }
+
+  .lt-page::before {
+    background-image: url("../images/bg-day.png");
+    opacity: 1;
+    transition: opacity 1.8s ease;
+  }
+
+  .lt-page::after {
+    background-image: url("../images/bg-night.png");
+    opacity: 0;
+    transition: opacity 1.8s ease;
+  }
+
+  body.night .lt-page::before { opacity: 0; }
+  body.night .lt-page::after { opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lt-page::before,
+    .lt-page::after { transition-duration: 0.001ms; }
   }
 
   .lt-card {
     position: relative;
+    z-index: 1;
     width: 100%;
     max-width: 460px;
     padding: 40px 22px 26px;
