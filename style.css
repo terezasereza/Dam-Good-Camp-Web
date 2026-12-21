@@ -646,7 +646,6 @@ body.night .video-frame { border-color: var(--night-amber); box-shadow: 0 10px 0
 body.night .crew-card { box-shadow: 7px 7px 0 var(--night-amber-shadow); }
 body.night .crew-card:hover, body.night .crew-card:focus-visible { box-shadow: 10px 14px 0 var(--night-amber-shadow); }
 
-/* stagger the badges so the zigzag interlocks */
 @media (min-width: 760px) {
   .crew-card { width: 320px; }
   .crew-zigzag {
@@ -777,8 +776,27 @@ body.night .footer-socials a {
 .footer-copyright { margin: 0; font-size: 0.9rem; opacity: 0.75; }
 
 
-/* ---------- events (signposts) ---------- */
-.events { padding-bottom: 0px; }
+.events { position: relative; padding-bottom: 0px; }
+
+.event-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+.event-trail path {
+  fill: none;
+  stroke: var(--moss);
+  stroke-opacity: 1.0;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 16 14; /* dash length, then gap */
+  transition: stroke 0.6s ease;
+}
+body.night .event-trail path { stroke: var(--night-amber); stroke-opacity: 0.6; }
 
 .events-list {
   list-style: none;
@@ -789,15 +807,13 @@ body.night .footer-socials a {
   gap: 0 40px;
 }
 
-/* each post is one self-contained signpost: pole, two planks, bush */
 .event-post {
   container-type: inline-size;
   width: 100%;
-  max-width: 440px;
-  padding-bottom: 90px; /* space between posts on desktop */
+  max-width: 370px;
+  padding-bottom: 180px; /* space between posts on desktop */
 }
 
-/* zigzag: odd posts left, even posts right, each starts halfway down the one before */
 .event-post:nth-child(odd)  { grid-column: 1; justify-self: start; }
 .event-post:nth-child(even) { grid-column: 2; justify-self: end; }
 .event-post:nth-child(1) { grid-row: 1 / span 2; }
@@ -807,7 +823,6 @@ body.night .footer-socials a {
 .event-post:last-child { padding-bottom: 0; } /* no extra gap under the last post */
 .event-post:last-child .event-sign { padding-bottom: 0; }
 
-/* the crew section starts right after the events, so trim its top gap */
 .events + .crew { padding-top: 10px; }
 
 .event-sign {
@@ -816,7 +831,6 @@ body.night .footer-socials a {
   padding: 7cqw 0 16cqw;
 }
 
-/* pole: the whole image, scaled evenly by height, never cropped or stretched */
 .event-pole {
   position: absolute;
   z-index: 0;
@@ -836,7 +850,6 @@ body.night .footer-socials a {
 .event-arrow img,
 .event-plank { display: block; width: 100%; height: auto; }
 
-/* arrow: pole crosses the body, the tip points right */
 .event-arrow { width: 84%; margin-left: 9.8%; }
 .event-arrow-text {
   position: absolute;
@@ -855,8 +868,22 @@ body.night .footer-socials a {
   white-space: nowrap;
 }
 
-/* rectangle: centered on the same pole, natural proportions */
-.event-rect { width: 66%; margin: 3cqw 0 0 7%; }
+.event-rect {
+  display: block;
+  width: 66%;
+  margin: 3cqw 0 0 7%;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+.event-rect:hover,
+.event-rect:focus-visible {
+  transform: scale(1.04);
+  z-index: 2;
+}
+.event-rect:focus-visible { outline-offset: 4px; }
 .event-rect-content {
   position: absolute;
   inset: 14% 12%;
@@ -877,7 +904,6 @@ body.night .footer-socials a {
   line-height: 1.25;
 }
 
-/* bush hides the bottom of the pole (in front of everything) */
 .event-bush {
   position: absolute;
   z-index: 3;
@@ -896,9 +922,9 @@ body.night .footer-socials a {
   .event-post:nth-child(n) {
     grid-column: 1;
     grid-row: auto;
-    width: 86%;
-    max-width: 380px;
-    padding-bottom: 56px; /* space between posts on phones */
+    width: 76%;
+    max-width: 320px;
+    padding-bottom: 110px; /* space between posts on phones */
   }
   .event-post:nth-child(odd)  { justify-self: start; }
   .event-post:nth-child(even) { justify-self: end; }
@@ -906,4 +932,5 @@ body.night .footer-socials a {
   /* the last bush hangs below the sign, so keep room for it above the next title */
   .event-post:last-child .event-sign { padding-bottom: 30cqw; }
   .events + .crew { padding-top: 60px; }
+  .event-trail path { stroke-width: 4; stroke-dasharray: 12 11; }
 }

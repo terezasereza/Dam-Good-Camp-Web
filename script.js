@@ -301,6 +301,118 @@
   });
 
 
+  // Dashed trail that wanders through every signpost, in order, with a loop or two.
+  const eventsSection = document.getElementById('events');
+  const eventSigns = eventsSection ? [...eventsSection.querySelectorAll('.event-sign')] : [];
+  if (eventSigns.length > 1) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const trail = document.createElementNS(NS, 'svg');
+    const trailPath = document.createElementNS(NS, 'path');
+    trail.setAttribute('class', 'event-trail');
+    trail.setAttribute('aria-hidden', 'true');
+    trail.appendChild(trailPath);
+    eventsSection.insertBefore(trail, eventsSection.firstChild);
+
+    const TRAIL_HEIGHT = 0.5;      // how far down each sign the line passes (0 = top, 1 = bottom)
+    const TRAIL_WIGGLES = 3;        // extra bends between two signs
+    const TRAIL_WIGGLE_SIZE = 0.16; // how wide the bends swing, as a share of the page width (max 130px)
+    const TRAIL_SEED = 2;           // change this number to get a different shape
+    const TRAIL_LOOPS = [2];        // which gaps get a loop: 0 = between sign 1 and 2, 1 = between 2 and 3, ...
+    const TRAIL_LOOP_SIDE = 1;      // 1 or -1 flips the loop to the other side of the line
+
+    // fixed random numbers, so the line keeps its shape when the page resizes
+    let seed = TRAIL_SEED;
+    const seeded = () => {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    };
+    const wiggles = [];
+    for (let i = 0; i < eventSigns.length - 1; i++) {
+      const seg = [];
+      for (let k = 0; k < TRAIL_WIGGLES; k++) {
+        seg.push({ x: seeded() * 2 - 1, y: (seeded() * 2 - 1) * 0.1 });
+      }
+      wiggles.push(seg);
+    }
+
+    // points of one loop (a prolate cycloid) laid along the line from p to q
+    function loopPoints(p, q, r) {
+      const len = Math.hypot(q.x - p.x, q.y - p.y) || 1;
+      const f = { x: (q.x - p.x) / len, y: (q.y - p.y) / len };
+      const sd = { x: -f.y * TRAIL_LOOP_SIDE, y: f.x * TRAIL_LOOP_SIDE };
+      const c = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
+      const a = r * 0.55, bb = r;
+      const out = [];
+      const steps = 12;
+      for (let j = 0; j <= steps; j++) {
+        const th = -Math.PI + (2 * Math.PI * j) / steps;
+        const u = a * th - bb * Math.sin(th);
+        const v = -bb * (1 + Math.cos(th));
+        out.push({ x: c.x + f.x * u + sd.x * v, y: c.y + f.y * u + sd.y * v });
+      }
+      return out;
+    }
+
+    function drawTrail() {
+      const box = eventsSection.getBoundingClientRect();
+      const anchors = eventSigns.map((sign) => {
+        const r = sign.getBoundingClientRect();
+        const poleX = parseFloat(getComputedStyle(sign).getPropertyValue('--pole-x')) || 40;
+        return {
+          x: r.left - box.left + r.width * poleX / 100,
+          y: r.top - box.top + r.height * TRAIL_HEIGHT
+        };
+      });
+
+      const swing = Math.min(box.width * TRAIL_WIGGLE_SIZE, 130);
+      const loopR = Math.max(18, Math.min(box.width * 0.032, 32));
+      const pts = [anchors[0]];
+      for (let i = 1; i < anchors.length; i++) {
+        const p = anchors[i - 1], q = anchors[i];
+        const inner = [];
+        const hasLoop = TRAIL_LOOPS.includes(i - 1);
+        const len = Math.hypot(q.x - p.x, q.y - p.y) || 1;
+        const side = { x: -(q.y - p.y) / len, y: (q.x - p.x) / len }; // sideways from the line p to q
+        const amp = Math.min(swing, len * 0.15);
+        if (!hasLoop) { // a gap with a loop stays calm, the loop is its only decoration
+          for (let k = 0; k < TRAIL_WIGGLES; k++) {
+            const t = (k + 1) / (TRAIL_WIGGLES + 1);
+            const w = wiggles[i - 1][k].x * amp;
+            inner.push({
+              t,
+              x: p.x + (q.x - p.x) * t + side.x * w,
+              y: p.y + (q.y - p.y) * t + side.y * w
+            });
+          }
+        } else {
+          loopPoints(p, q, loopR).forEach((pt, j) => inner.push({ t: 0.5 + j * 1e-4, x: pt.x, y: pt.y }));
+        }
+        inner.sort((m, n) => m.t - n.t);
+        inner.forEach((pt) => pts.push(pt));
+        pts.push(q);
+      }
+
+      // smooth curve through every point (Catmull-Rom turned into beziers)
+      let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i - 1] || pts[i];
+        const p1 = pts[i];
+        const p2 = pts[i + 1];
+        const p3 = pts[i + 2] || p2;
+        const c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+        const c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+        d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+      }
+      trail.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+      trailPath.setAttribute('d', d);
+    }
+
+    const trailObserver = new ResizeObserver(drawTrail);
+    trailObserver.observe(eventsSection);
+    eventSigns.forEach((sign) => trailObserver.observe(sign));
+    drawTrail();
+  }
+
   const BUSH_MAX_CQW = 46;
   const bushEls = document.querySelectorAll('.event-bush');
   if (bushEls.length) {
