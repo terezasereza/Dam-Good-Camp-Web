@@ -2,6 +2,7 @@ const I18N = {
   en: {
     'nav.screens': 'Screens',
     'nav.trailer': 'Trailer',
+    'nav.events': 'Events',
     'nav.crew': 'Crew',
     'nav.demo': 'Try the demo',
     'hero.tag': 'A chaotic 2.5D couch co-op where two beavers ruin... er, run a summer campsite. Gather materials, patch up the place, and keep every guest smiling.',
@@ -21,6 +22,7 @@ const I18N = {
   de: {
     'nav.screens': 'Screenshots',
     'nav.trailer': 'Trailer',
+    'nav.events': 'Ereignisse',
     'nav.crew': 'Team',
     'nav.demo': 'Demo ausprobieren',
     'hero.tag': 'Ein chaotisches 2.5D-Couch-Koop, in dem zwei Biber einen Sommercampingplatz ruinieren... äh, leiten. Sammelt Materialien, bessert den Platz aus und haltet jeden Gast bei Laune.',
@@ -40,6 +42,7 @@ const I18N = {
   fr: {
     'nav.screens': 'Captures',
     'nav.trailer': 'Bande-annonce',
+    'nav.events': 'Événements',
     'nav.crew': 'Équipe',
     'nav.demo': 'Essayer la démo',
     'hero.tag': "Un jeu coop chaotique en 2.5D, sur un même canapé, où deux castors ruinent... euh, gèrent un camping d'été. Récoltez des matériaux, retapez les lieux et gardez chaque client souriant.",
@@ -59,6 +62,7 @@ const I18N = {
   es: {
     'nav.screens': 'Capturas',
     'nav.trailer': 'Tráiler',
+    'nav.events': 'Eventos',
     'nav.crew': 'Equipo',
     'nav.demo': 'Probar la demo',
     'hero.tag': 'Un caótico juego cooperativo 2.5D de sofá, donde dos castores arruinan... digo, dirigen un camping de verano. Reúne materiales, arregla el lugar y mantén contentos a todos los huéspedes.',
@@ -78,6 +82,7 @@ const I18N = {
   cs: {
     'nav.screens': 'Ukázky',
     'nav.trailer': 'Trailer',
+    'nav.events': 'Akce',
     'nav.crew': 'Tým',
     'nav.demo': 'Vyzkoušet demo',
     'hero.tag': 'Chaotická 2.5D kooperativní hra, kde dva bobři provozují kemp. Sbírejte materiál, opravujte místo a udržte každého hosta v dobré náladě.',
@@ -97,6 +102,7 @@ const I18N = {
   sk: {
     'nav.screens': 'Ukážky',
     'nav.trailer': 'Trailer',
+    'nav.events': 'Akcie',
     'nav.crew': 'Tím',
     'nav.demo': 'Vyskúšať  demo',
     'hero.tag': 'Chaotická 2.5D kooperatívna hra, kde dva bobry kemp prevádzkujú kemp. Zbierajte materiál, opravujte miesto a udržte každého hosta v dobrej nálade.',
