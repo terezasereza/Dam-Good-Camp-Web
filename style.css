@@ -469,7 +469,6 @@ body.night .stars { opacity: 1; }
   --screen-hover-x: min(clamp(12px, 6vw, 64px), var(--screen-hover-center-limit));
   --screen-hover-scale: 1.1;
   --rot: -3deg;
-  --p: 0; /* 0 = far from centre, 1 = centred. Set by script.js on scroll */
   box-sizing: border-box;
   width: 650px;
   max-width: 88%;
@@ -479,13 +478,33 @@ body.night .stars { opacity: 1; }
   border-radius: 6px;
   box-shadow: 0 0px 0 var(--bark), 0 14px 26px rgba(0,0,0,0.5);
   position: relative;
+  transform: rotate(var(--rot));
+  will-change: transform;
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  align-self: flex-start; /* odd frames (1st, 3rd, 5th...) sit left */
+}
+
+.screen-frame:hover,
+.screen-frame:focus-within {
+  transform:
+    translate(var(--screen-hover-x), -6px)
+    rotate(0deg)
+    scale(var(--screen-hover-scale));
+  box-shadow: 0 0 0 var(--bark), 0 18px 34px rgba(0,0,0,0.58);
+  z-index: 10;
+}
+
+/*
+  OLD SCROLL-ZOOM BEHAVIOR
+  --p: 0;
   transform:
     translate(calc(var(--screen-hover-x) * var(--p)), calc(-6px * var(--p)))
     rotate(calc(var(--rot) * (1 - var(--p))))
     scale(calc(1 + (var(--screen-hover-scale) - 1) * var(--p)));
-  transition: transform 0.7s ease-out; /* smooths the scroll zoom. Raise for slower. */
-  align-self: flex-start; /* odd frames (1st, 3rd, 5th...) sit left */
-}
+  transition: transform 0.7s ease-out;
+*/
 .screens-zigzag .screen-frame:nth-child(2n) {
   --screen-hover-x: max(clamp(-64px, -6vw, -12px), calc(0px - var(--screen-hover-center-limit)));
   align-self: flex-end;  /* even frames sit right */

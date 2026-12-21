@@ -190,34 +190,36 @@
     updateParallax();
   }
 
-  // Screenshots zoom in as they reach the middle of the screen.
-  const screenFrames = document.querySelectorAll('.screens-zigzag .screen-frame');
-  if (!reduceMotion && screenFrames.length) {
-    let zoomTicking = false;
+  /*
+    OLD SCREENSHOT SCROLL-ZOOM BEHAVIOR
+    const screenFrames = document.querySelectorAll('.screens-zigzag .screen-frame');
+    if (!reduceMotion && screenFrames.length) {
+      let zoomTicking = false;
 
-    function updateScreenZoom() {
-      zoomTicking = false;
-      const vh = window.innerHeight;
-      screenFrames.forEach((frame) => {
-        const r = frame.getBoundingClientRect();
-        const dist = Math.abs(r.top + r.height / 2 - vh / 2);
-        const p = Math.max(0, 1 - dist / (vh * 0.2)); // lower number = zoom zone is narrower
-        frame.style.setProperty('--p', p.toFixed(3));
-        frame.style.zIndex = Math.round(p * 10);
-      });
-    }
-
-    function requestZoomUpdate() {
-      if (!zoomTicking) {
-        zoomTicking = true;
-        requestAnimationFrame(updateScreenZoom);
+      function updateScreenZoom() {
+        zoomTicking = false;
+        const vh = window.innerHeight;
+        screenFrames.forEach((frame) => {
+          const r = frame.getBoundingClientRect();
+          const dist = Math.abs(r.top + r.height / 2 - vh / 2);
+          const p = Math.max(0, 1 - dist / (vh * 0.2));
+          frame.style.setProperty('--p', p.toFixed(3));
+          frame.style.zIndex = Math.round(p * 10);
+        });
       }
-    }
 
-    window.addEventListener('scroll', requestZoomUpdate, { passive: true });
-    window.addEventListener('resize', requestZoomUpdate);
-    updateScreenZoom();
-  }
+      function requestZoomUpdate() {
+        if (!zoomTicking) {
+          zoomTicking = true;
+          requestAnimationFrame(updateScreenZoom);
+        }
+      }
+
+      window.addEventListener('scroll', requestZoomUpdate, { passive: true });
+      window.addEventListener('resize', requestZoomUpdate);
+      updateScreenZoom();
+    }
+  */
 
   function setNight(isNight) {
     body.classList.toggle('night', isNight);
