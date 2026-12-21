@@ -654,19 +654,31 @@ body.night .crew-card:hover, body.night .crew-card:focus-visible { box-shadow: 1
     gap: 0;
   }
   .crew-zigzag .crew-card:nth-child(n+2) { margin-top: var(--crew-y-offset); }
-  .crew-zigzag .crew-card:nth-child(odd)  { margin-left: 4%; }
-  .crew-zigzag .crew-card:nth-child(even) { margin-right: 4%; }
+  .crew-zigzag .crew-card:nth-child(odd)  { margin-left: 2%; }
+  .crew-zigzag .crew-card:nth-child(even) { margin-right: 2%; }
 }
 
 @media (max-width: 759px) {
   .crew-card { width: 280px; max-width: 86%; }
+  .crew-zigzag .crew-card,
+  .crew-zigzag .crew-card:nth-child(2n) {
+    align-self: center;
+  }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 760px) and (max-width: 1179px) {
+  .crew-zigzag {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (min-width: 1180px) {
   .crew-zigzag {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    column-gap: 24px;
+    column-gap: 16px;
     row-gap: 48px;
   }
 
