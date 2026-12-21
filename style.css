@@ -777,6 +777,7 @@ body.night .footer-socials a {
 .footer-copyright { margin: 0; font-size: 0.9rem; opacity: 0.75; }
 
 
+/* ---------- events (signposts) ---------- */
 .events { padding-bottom: 0px; }
 
 .events-list {
@@ -788,6 +789,7 @@ body.night .footer-socials a {
   gap: 0 40px;
 }
 
+/* each post is one self-contained signpost: pole, two planks, bush */
 .event-post {
   container-type: inline-size;
   width: 100%;
@@ -795,6 +797,7 @@ body.night .footer-socials a {
   padding-bottom: 90px; /* space between posts on desktop */
 }
 
+/* zigzag: odd posts left, even posts right, each starts halfway down the one before */
 .event-post:nth-child(odd)  { grid-column: 1; justify-self: start; }
 .event-post:nth-child(even) { grid-column: 2; justify-self: end; }
 .event-post:nth-child(1) { grid-row: 1 / span 2; }
@@ -804,6 +807,7 @@ body.night .footer-socials a {
 .event-post:last-child { padding-bottom: 0; } /* no extra gap under the last post */
 .event-post:last-child .event-sign { padding-bottom: 0; }
 
+/* the crew section starts right after the events, so trim its top gap */
 .events + .crew { padding-top: 10px; }
 
 .event-sign {
@@ -812,6 +816,7 @@ body.night .footer-socials a {
   padding: 7cqw 0 16cqw;
 }
 
+/* pole: the whole image, scaled evenly by height, never cropped or stretched */
 .event-pole {
   position: absolute;
   z-index: 0;
@@ -831,6 +836,7 @@ body.night .footer-socials a {
 .event-arrow img,
 .event-plank { display: block; width: 100%; height: auto; }
 
+/* arrow: pole crosses the body, the tip points right */
 .event-arrow { width: 84%; margin-left: 9.8%; }
 .event-arrow-text {
   position: absolute;
@@ -849,6 +855,7 @@ body.night .footer-socials a {
   white-space: nowrap;
 }
 
+/* rectangle: centered on the same pole, natural proportions */
 .event-rect { width: 66%; margin: 3cqw 0 0 7%; }
 .event-rect-content {
   position: absolute;
@@ -870,6 +877,7 @@ body.night .footer-socials a {
   line-height: 1.25;
 }
 
+/* bush hides the bottom of the pole (in front of everything) */
 .event-bush {
   position: absolute;
   z-index: 3;
@@ -895,4 +903,7 @@ body.night .footer-socials a {
   .event-post:nth-child(odd)  { justify-self: start; }
   .event-post:nth-child(even) { justify-self: end; }
   .event-post:last-child { padding-bottom: 0; }
+  /* the last bush hangs below the sign, so keep room for it above the next title */
+  .event-post:last-child .event-sign { padding-bottom: 30cqw; }
+  .events + .crew { padding-top: 60px; }
 }
