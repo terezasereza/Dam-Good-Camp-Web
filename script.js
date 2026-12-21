@@ -301,6 +301,26 @@
   });
 
 
+  const BUSH_MAX_CQW = 46;
+  const bushEls = document.querySelectorAll('.event-bush');
+  if (bushEls.length) {
+    const srcs = [...new Set([...bushEls].map((b) => b.getAttribute('src')))];
+    const widths = {};
+    Promise.all(srcs.map((src) => new Promise((res) => {
+      const im = new Image();
+      im.onload = () => { widths[src] = im.naturalWidth; res(); };
+      im.onerror = res;
+      im.src = src;
+    }))).then(() => {
+      const maxW = Math.max(...Object.values(widths), 0);
+      if (!maxW) return;
+      bushEls.forEach((b) => {
+        const w = widths[b.getAttribute('src')];
+        if (w) b.style.setProperty('--bush-w', (w / maxW * BUSH_MAX_CQW).toFixed(2));
+      });
+    });
+  }
+
   const loader = document.getElementById('loadingScreen');
   if (loader) {
     const MIN_SHOW_MS = 400;
