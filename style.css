@@ -810,7 +810,7 @@ body.night .event-trail path { stroke: var(--night-amber); stroke-opacity: 0.6; 
 .event-post {
   container-type: inline-size;
   width: 100%;
-  max-width: 300px;
+  max-width: 280px;
   padding-bottom: 180px; /* space between posts on desktop */
 }
 
@@ -927,8 +927,8 @@ body.night .event-trail path { stroke: var(--night-amber); stroke-opacity: 0.6; 
   .event-post:nth-child(n) {
     grid-column: 1;
     grid-row: auto;
-    width: 76%;
-    max-width: 320px;
+    width: 74%;
+    max-width: 280px;
     padding-bottom: 110px; /* space between posts on phones */
   }
   .event-post:nth-child(odd)  { justify-self: start; }
