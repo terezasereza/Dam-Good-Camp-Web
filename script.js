@@ -316,8 +316,9 @@
     const TRAIL_HEIGHT = 0.5;      // how far down each sign the line passes (0 = top, 1 = bottom)
     const TRAIL_WIGGLES = 3;        // extra bends between two signs
     const TRAIL_WIGGLE_SIZE = 0.16; // how wide the bends swing, as a share of the page width (max 130px)
-    const TRAIL_SEED = 2;           // change this number to get a different shape
+    const TRAIL_SEED = 42;           // change this number to get a different shape
     const TRAIL_LOOPS = [2];        // which gaps get a loop: 0 = between sign 1 and 2, 1 = between 2 and 3, ...
+    const TRAIL_LOOP_SIZE = 0.065;  // loop size, as a share of the page width (30 to 70px)
     const TRAIL_LOOP_SIDE = 1;      // 1 or -1 flips the loop to the other side of the line
 
     // fixed random numbers, so the line keeps its shape when the page resizes
@@ -335,22 +336,24 @@
       wiggles.push(seg);
     }
 
-    // points of one loop (a prolate cycloid) laid along the line from p to q
+    // one hand-drawn loop between p and q, with a bend leading in and out of it
+    // [along, sideways] in loop sizes, measured from the middle of the gap
+    const LOOP_SHAPE = [
+      [-1.7, -0.45], [-0.6, -0.15], [0.45, 0.35], [0.9, 1.15], [0.55, 1.95],
+      [-0.3, 2.1], [-0.85, 1.5], [-0.65, 0.65], [0.2, -0.05], [1.35, -0.3], [2.3, -0.15]
+    ];
     function loopPoints(p, q, r) {
       const len = Math.hypot(q.x - p.x, q.y - p.y) || 1;
       const f = { x: (q.x - p.x) / len, y: (q.y - p.y) / len };
-      const sd = { x: -f.y * TRAIL_LOOP_SIDE, y: f.x * TRAIL_LOOP_SIDE };
+      const sd = { x: f.y * TRAIL_LOOP_SIDE, y: -f.x * TRAIL_LOOP_SIDE };
       const c = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
-      const a = r * 0.55, bb = r;
-      const out = [];
-      const steps = 12;
-      for (let j = 0; j <= steps; j++) {
-        const th = -Math.PI + (2 * Math.PI * j) / steps;
-        const u = a * th - bb * Math.sin(th);
-        const v = -bb * (1 + Math.cos(th));
-        out.push({ x: c.x + f.x * u + sd.x * v, y: c.y + f.y * u + sd.y * v });
-      }
-      return out;
+      const at = (u, v) => ({ x: c.x + f.x * u + sd.x * v, y: c.y + f.y * u + sd.y * v });
+      const lead = Math.max(len * 0.33, r * 2.6); // where the outer bends sit
+      return [
+        at(-lead, r * 0.4),
+        ...LOOP_SHAPE.map(([u, v]) => at(u * r, v * r)),
+        at(lead, r * 0.05)
+      ];
     }
 
     function drawTrail() {
@@ -365,7 +368,7 @@
       });
 
       const swing = Math.min(box.width * TRAIL_WIGGLE_SIZE, 130);
-      const loopR = Math.max(18, Math.min(box.width * 0.032, 32));
+      const loopR = Math.max(30, Math.min(box.width * TRAIL_LOOP_SIZE, 70));
       const pts = [anchors[0]];
       for (let i = 1; i < anchors.length; i++) {
         const p = anchors[i - 1], q = anchors[i];
@@ -399,8 +402,12 @@
         const p1 = pts[i];
         const p2 = pts[i + 1];
         const p3 = pts[i + 2] || p2;
-        const c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
-        const c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+        // handle length follows this piece only, so uneven point spacing can't make kinks
+        const step = Math.hypot(p2.x - p1.x, p2.y - p1.y) / 3;
+        const k1 = step / (Math.hypot(p2.x - p0.x, p2.y - p0.y) || 1);
+        const k2 = step / (Math.hypot(p3.x - p1.x, p3.y - p1.y) || 1);
+        const c1x = p1.x + (p2.x - p0.x) * k1, c1y = p1.y + (p2.y - p0.y) * k1;
+        const c2x = p2.x - (p3.x - p1.x) * k2, c2y = p2.y - (p3.y - p1.y) * k2;
         d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
       }
       trail.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
