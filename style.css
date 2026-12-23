@@ -572,9 +572,9 @@ body.night .video-frame { border-color: var(--night-amber); box-shadow: 0 10px 0
   position: relative;
   display: flex;
   flex-direction: column;
-  width: 320px;
+  width: 280px;
   max-width: 88%;
-  padding: 34px 14px 16px;
+  padding: 30px 12px 14px;
   text-decoration: none;
   color: var(--bark);
   background: var(--paper);
@@ -647,7 +647,7 @@ body.night .crew-card { box-shadow: 7px 7px 0 var(--night-amber-shadow); }
 body.night .crew-card:hover, body.night .crew-card:focus-visible { box-shadow: 10px 14px 0 var(--night-amber-shadow); }
 
 @media (min-width: 760px) {
-  .crew-card { width: 320px; }
+  .crew-card { width: 280px; }
   .crew-zigzag {
     --crew-y-offset: -180px;
     gap: 0;
@@ -658,7 +658,7 @@ body.night .crew-card:hover, body.night .crew-card:focus-visible { box-shadow: 1
 }
 
 @media (max-width: 759px) {
-  .crew-card { width: 280px; max-width: 86%; }
+  .crew-card { width: 250px; max-width: 86%; }
   .crew-zigzag .crew-card,
   .crew-zigzag .crew-card:nth-child(2n) {
     align-self: center;
@@ -683,7 +683,7 @@ body.night .crew-card:hover, body.night .crew-card:focus-visible { box-shadow: 1
 
   .crew-zigzag .crew-card {
     width: 100%;
-    max-width: 300px;
+    max-width: 260px;
     margin: 0;
     align-self: center;
   }
@@ -872,6 +872,10 @@ body.night .event-trail path { stroke: var(--night-amber); stroke-opacity: 0.6; 
 .event-post:nth-child(even) .event-arrow { margin-left: -13.8%; }
 .event-post:nth-child(even) .event-arrow img { transform: scaleX(-1); }
 .event-post:nth-child(even) .event-arrow-text { left: auto; right: 6%; }
+
+/* arrow tips lean down; change --arrow-tilt to adjust. Turns around the pole. */
+.event-arrow { --arrow-tilt: 6deg; transform: rotate(var(--arrow-tilt)); transform-origin: 36% 50%; }
+.event-post:nth-child(even) .event-arrow { transform: rotate(calc(-1 * var(--arrow-tilt))); transform-origin: 64% 50%; }
 
 .event-rect {
   display: block;
