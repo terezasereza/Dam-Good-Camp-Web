@@ -874,8 +874,10 @@ body.night .event-trail path { stroke: var(--night-amber); stroke-opacity: 0.6; 
 .event-post:nth-child(even) .event-arrow-text { left: auto; right: 6%; }
 
 /* arrow tips lean down; change --arrow-tilt to adjust. Turns around the pole. */
-.event-arrow { --arrow-tilt: 6deg; transform: rotate(var(--arrow-tilt)); transform-origin: 36% 50%; }
-.event-post:nth-child(even) .event-arrow { transform: rotate(calc(-1 * var(--arrow-tilt))); transform-origin: 64% 50%; }
+.event-arrow { --arrow-tilt: 4deg; --arrow-scale: 1; transform: rotate(var(--arrow-tilt)) scale(var(--arrow-scale)); transform-origin: 36% 50%; transition: transform 0.25s ease; }
+.event-post:nth-child(even) .event-arrow { transform: rotate(calc(-1 * var(--arrow-tilt))) scale(var(--arrow-scale)); transform-origin: 64% 50%; }
+.event-sign:has(.event-rect:hover) .event-arrow,
+.event-sign:has(.event-rect:focus-visible) .event-arrow { --arrow-tilt: 7deg; --arrow-scale: 1.03; }
 
 .event-rect {
   display: block;
