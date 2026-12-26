@@ -399,7 +399,7 @@ body.night .stars { opacity: 1; }
 
 .hero-copy {
   position: relative; z-index: 3;
-  padding: 40px 24px 64px;
+  padding: 40px 24px clamp(64px, 11vw, 160px);
   max-width: 760px;
   margin: 0 auto;
   text-align: center;
