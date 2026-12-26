@@ -978,7 +978,6 @@ body.night .event-trail path { stroke: var(--night-amber); stroke-opacity: 0.6; 
   .event-post:nth-child(odd)  { justify-self: start; }
   .event-post:nth-child(even) { justify-self: end; }
   .event-post:last-child { padding-bottom: 0; }
-  /* the last bush hangs below the sign, so keep room for it above the next title */
   .event-post:last-child .event-sign { padding-bottom: 30cqw; }
   .events + .crew { padding-top: 60px; }
   .event-trail path { stroke-width: 4; stroke-dasharray: 12 11; }
