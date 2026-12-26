@@ -440,6 +440,35 @@
     });
   }
 
+  // Signup form: send to MailerLite without leaving the page.
+  const signupForm = document.getElementById('signupForm');
+  if (signupForm) {
+    const button = signupForm.querySelector('button');
+    const row = signupForm.querySelector('.signup-row');
+    const ok = signupForm.querySelector('.signup-ok');
+    const error = signupForm.querySelector('.signup-error');
+
+    signupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const url = signupForm.getAttribute('action');
+      // no URL pasted yet: keep using the old popup
+      if (!url) { window.ml('show', 'CblnSc', true); return; }
+
+      button.disabled = true;
+      error.hidden = true;
+      try {
+        const res = await fetch(url, { method: 'POST', body: new FormData(signupForm) });
+        const data = await res.json();
+        if (!data.success) throw new Error('signup failed');
+        row.hidden = true;
+        ok.hidden = false;
+      } catch (err) {
+        error.hidden = false;
+        button.disabled = false;
+      }
+    });
+  }
+
   const loader = document.getElementById('loadingScreen');
   if (loader) {
     const MIN_SHOW_MS = 400;

@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
 
 <!-- Reuse the main site styles (colors, fonts, night mode) -->
-<link rel="stylesheet" href="../style.css?v=2" />
+<link rel="stylesheet" href="../style.css?v=3.0" />
 
 <style>
   /* ---------- linktree only ---------- */
@@ -201,6 +201,15 @@
   }
   .lt-wheel .dn-mount { --dn-size: 180px; top: -7px; }
 
+  /* signup form (base styles are in style.css) */
+  .lt-links .signup { flex: none; max-width: none; margin-bottom: 10px; }
+  .lt-signup-title { display: block; margin: 0 0 10px; }
+  .signup-input { background: var(--bg); }
+  .signup-row .btn { flex: 1 1 100%; }
+  .lt-note { margin-top: 12px; font-size: 0.9rem; opacity: 0.75; }
+  .signup-ok p { margin-bottom: 12px; }
+  .signup-ok[hidden] { display: none; }
+
   @media (max-width: 400px) {
     .lt-btn { font-size: 1.1rem; padding: 9px 12px; }
     .lt-btn-primary { font-size: 1.2rem; }
@@ -208,13 +217,13 @@
 </style>
 
 <!-- MailerLite Universal -->
-<script>
+<!-- <script>
     (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
     .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
     n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
     (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
     ml('account', '2625508');
-</script>
+</script> -->
 <!-- End MailerLite Universal -->
 </head>
 <body>
@@ -251,12 +260,21 @@
         </span>
       </a> -->
 
-      <button class="lt-btn ml-onclick-form" onclick="ml('show', 'CblnSc', true)" type="button">
-        <span class="lt-icon"><img src="../images/socials/mail.png" alt="" /></span>
-        <span class="lt-label">Get camp updates
-          <span class="lt-sub">Join the mailing list</span>
-        </span>
-      </button>
+      <form class="signup" id="signupForm" action="https://assets.mailerlite.com/jsonp/2625508/forms/207499724346885828/subscribe" method="post">
+        <label class="lt-heading lt-signup-title" for="signupEmail">Camp news by email</label>
+        <div class="signup-row">
+          <input class="signup-input" id="signupEmail" type="email" name="fields[email]" placeholder="your@email.com" autocomplete="email" required>
+          <button class="btn btn-primary" type="submit">Get camp updates</button>
+        </div>
+        <input type="hidden" name="ml-submit" value="1">
+        <input type="hidden" name="anticsrf" value="true">
+        <p class="lt-note">No spam. Unsubscribe anytime.</p>
+        <div class="signup-ok" role="status" hidden>
+          <p>Thanks! You're on the list.</p>
+          <a class="btn btn-ghost" href="https://discord.gg/FZ5Z9SNVNv" target="_blank" rel="noopener noreferrer">Join our Discord</a>
+        </div>
+        <p class="signup-msg signup-error" role="alert" hidden>That didn’t work. Please try again.</p>
+      </form>
 
       <a class="lt-btn" href="https://discord.gg/FZ5Z9SNVNv" target="_blank" rel="noopener noreferrer">
         <span class="lt-icon"><img src="../images/socials/discord.png" alt="" /></span>
@@ -350,6 +368,32 @@
     var startNight = h >= 20 || h < 7;
     setNight(startNight);
     if (startNight) { rotation = 180; applyCircle(); }
+
+    // signup: send to MailerLite without leaving the page
+    var form = document.getElementById('signupForm');
+    var button = form.querySelector('button');
+    var error = form.querySelector('.signup-error');
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var url = form.getAttribute('action');
+      // no URL pasted yet: keep using the old popup
+      if (!url) { window.ml('show', 'CblnSc', true); return; }
+
+      button.disabled = true;
+      error.hidden = true;
+      try {
+        var res = await fetch(url, { method: 'POST', body: new FormData(form) });
+        var data = await res.json();
+        if (!data.success) throw new Error('signup failed');
+        form.querySelector('.signup-row').hidden = true;
+        form.querySelector('.lt-note').hidden = true;
+        form.querySelector('.signup-ok').hidden = false;
+      } catch (err) {
+        error.hidden = false;
+        button.disabled = false;
+      }
+    });
 
     indicator.addEventListener('click', function () {
       setNight(!body.classList.contains('night'));

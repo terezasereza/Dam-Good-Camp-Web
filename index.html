@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css?v=2.9" />
+<link rel="stylesheet" href="style.css?v=3.0" />
 
 <script>
   (function () {
@@ -29,13 +29,13 @@
 <noscript><style>.loading-screen { display: none !important; } html.is-loading { overflow: auto !important; }</style></noscript>
 
 <!-- MailerLite Universal -->
-<script>
+<!-- <script>
     (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
     .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
     n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
     (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
     ml('account', '2625508');
-</script>
+</script> -->
 <!-- End MailerLite Universal -->
 
 </head>
@@ -110,9 +110,16 @@
         campsite. Gather materials, patch up the place, and keep every guest smiling.
       </p> -->
       <div class="hero-ctas">
-        <button class="btn btn-primary ml-onclick-form" onclick="ml('show', 'CblnSc', true)" type="button" data-i18n="hero.updates">
-          Get camp updates
-        </button>
+        <form class="signup" id="signupForm" action="https://assets.mailerlite.com/jsonp/2625508/forms/207499724346885828/subscribe" method="post">
+          <div class="signup-row">
+            <input class="signup-input" type="email" name="fields[email]" placeholder="your@email.com" aria-label="Email" autocomplete="email" required>
+            <button class="btn btn-primary" type="submit" data-i18n="hero.updates">Get camp updates</button>
+          </div>
+          <input type="hidden" name="ml-submit" value="1">
+          <input type="hidden" name="anticsrf" value="true">
+          <p class="signup-msg signup-ok" role="status" data-i18n="signup.ok" hidden>Thanks! You're on the list.</p>
+          <p class="signup-msg signup-error" role="alert" data-i18n="signup.error" hidden>That didn’t work. Please try again.</p>
+        </form>
         <a class="btn btn-ghost" href="#trailer" data-i18n="hero.trailer">Watch the trailer</a>
       </div>
     </div>
@@ -302,6 +309,6 @@
 </footer>
 
 <script src="i18n.js"></script>
-<script src="script.js?v=7"></script>
+<script src="script.js?v=8"></script>
 </body>
 </html>
