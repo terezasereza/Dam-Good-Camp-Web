@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css?v=3.0" />
+<link rel="stylesheet" href="style.css?v=3.1" />
 
 <script>
   (function () {
@@ -109,19 +109,6 @@
         A chaotic management co-op game where two beavers ruin... er, run a summer
         campsite. Gather materials, patch up the place, and keep every guest smiling.
       </p> -->
-      <div class="hero-ctas">
-        <form class="signup" id="signupForm" action="https://assets.mailerlite.com/jsonp/2625508/forms/207499724346885828/subscribe" method="post">
-          <div class="signup-row">
-            <input class="signup-input" type="email" name="fields[email]" placeholder="your@email.com" aria-label="Email" autocomplete="email" required>
-            <button class="btn btn-primary" type="submit" data-i18n="hero.updates">Get camp updates</button>
-          </div>
-          <input type="hidden" name="ml-submit" value="1">
-          <input type="hidden" name="anticsrf" value="true">
-          <p class="signup-msg signup-ok" role="status" data-i18n="signup.ok" hidden>Thanks! You're on the list.</p>
-          <p class="signup-msg signup-error" role="alert" data-i18n="signup.error" hidden>That didn’t work. Please try again.</p>
-        </form>
-        <a class="btn btn-ghost" href="#trailer" data-i18n="hero.trailer">Watch the trailer</a>
-      </div>
     </div>
   </section>
 
@@ -278,37 +265,50 @@
 </main>
 
 <footer class="site-footer">
-  <div class="footer-socials" aria-label="Social media">
-    <a href="https://bethkux.itch.io/dam-good-camp" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-      <img src="images/socials/itchio.png" alt="" />
-    </a>
-    <a href="https://discord.gg/FZ5Z9SNVNv" target="_blank" rel="noopener noreferrer" aria-label="Discord">
-      <img src="images/socials/discord.png" alt="" />
-    </a>
-    <a href="https://www.instagram.com/damgoodcamp" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-      <img src="images/socials/instagram.png" alt="" />
-    </a>
-    <a href="https://www.youtube.com/@TeamRupicapra" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-      <img src="images/socials/youtube.png" alt="" />
-    </a>
-    <a href="https://www.tiktok.com/@damgoodcamp" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-      <img src="images/socials/tiktok.png" alt="" />
-    </a>
-    <a href="https://bsky.app/profile/teamrupicapra.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-      <img src="images/socials/bluesky.png" alt="" />
-    </a>
-    <!-- <a href="https://store.steampowered.com/search/?term=Dam%20Good%20Camp" target="_blank" rel="noopener noreferrer" aria-label="Search for Dam Good Camp on Steam">
-      <img src="images/socials/steam.png" alt="" />
-    </a> -->
-    <a href="mailto:contact@damgoodcamp.com" aria-label="Email contact@damgoodcamp.com">
-      <img src="images/socials/mail.png" alt="" />
-    </a>
+  <div class="footer-connect">
+    <form class="signup" id="signupForm" action="https://assets.mailerlite.com/jsonp/2625508/forms/207499724346885828/subscribe" method="post">
+        <label class="signup-title" for="signupEmail" data-i18n="signup.title">Camp news by email</label>
+        <div class="signup-row">
+          <input class="signup-input" id="signupEmail" type="email" name="fields[email]" placeholder="your@email.com" autocomplete="email" required>
+          <button class="btn btn-primary" type="submit" data-i18n="hero.updates">Get camp updates</button>
+        </div>
+        <input type="hidden" name="ml-submit" value="1">
+        <input type="hidden" name="anticsrf" value="true">
+        <p class="signup-msg signup-ok" role="status" data-i18n="signup.ok" hidden>Thanks! You're on the list.</p>
+        <p class="signup-msg signup-error" role="alert" data-i18n="signup.error" hidden>That didn’t work. Please try again.</p>
+    </form>
+    <div class="footer-socials" aria-label="Social media">
+      <a href="https://bethkux.itch.io/dam-good-camp" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+        <img src="images/socials/itchio.png" alt="" />
+      </a>
+      <a href="https://discord.gg/FZ5Z9SNVNv" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+        <img src="images/socials/discord.png" alt="" />
+      </a>
+      <a href="https://www.instagram.com/damgoodcamp" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <img src="images/socials/instagram.png" alt="" />
+      </a>
+      <a href="https://www.youtube.com/@TeamRupicapra" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+        <img src="images/socials/youtube.png" alt="" />
+      </a>
+      <a href="https://www.tiktok.com/@damgoodcamp" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+        <img src="images/socials/tiktok.png" alt="" />
+      </a>
+      <a href="https://bsky.app/profile/teamrupicapra.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+        <img src="images/socials/bluesky.png" alt="" />
+      </a>
+      <!-- <a href="https://store.steampowered.com/search/?term=Dam%20Good%20Camp" target="_blank" rel="noopener noreferrer" aria-label="Search for Dam Good Camp on Steam">
+        <img src="images/socials/steam.png" alt="" />
+      </a> -->
+      <a href="mailto:contact@damgoodcamp.com" aria-label="Email contact@damgoodcamp.com">
+        <img src="images/socials/mail.png" alt="" />
+      </a>
+    </div>
   </div>
   <img class="footer-team-logo" src="images/logos/RUPICAPRA-LOGO-round-beigefill-black_textless.png" alt="Team Rupicapra logo" />
   <p class="footer-copyright">Dam Good Camp Copyright &copy; 2026 Team Rupicapra</p>
 </footer>
 
 <script src="i18n.js"></script>
-<script src="script.js?v=8"></script>
+<script src="script.js?v=9"></script>
 </body>
 </html>

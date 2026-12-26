@@ -207,7 +207,6 @@
   .signup-input { background: var(--bg); }
   .signup-row .btn { flex: 1 1 100%; }
   .lt-note { margin-top: 12px; font-size: 0.9rem; opacity: 0.75; }
-  .signup-ok p { margin-bottom: 12px; }
   .signup-ok[hidden] { display: none; }
 
   @media (max-width: 400px) {
@@ -268,14 +267,13 @@
         </div>
         <input type="hidden" name="ml-submit" value="1">
         <input type="hidden" name="anticsrf" value="true">
-        <p class="lt-note">No spam. Unsubscribe anytime.</p>
         <div class="signup-ok" role="status" hidden>
           <p>Thanks! You're on the list.</p>
-          <a class="btn btn-ghost" href="https://discord.gg/FZ5Z9SNVNv" target="_blank" rel="noopener noreferrer">Join our Discord</a>
         </div>
         <p class="signup-msg signup-error" role="alert" hidden>That didn’t work. Please try again.</p>
       </form>
 
+      <p class="lt-heading">Social Media</p>
       <a class="lt-btn" href="https://discord.gg/FZ5Z9SNVNv" target="_blank" rel="noopener noreferrer">
         <span class="lt-icon"><img src="../images/socials/discord.png" alt="" /></span>
         <span class="lt-label">Discord</span>

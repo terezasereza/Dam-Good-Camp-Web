@@ -137,17 +137,15 @@
   if (!reduceMotion) {
     const hero = document.getElementById('top');
     const heroTitle = hero.querySelector('.hero-title');
-    const heroCtas = hero.querySelector('.hero-ctas');
     const dayNightMount = hero.querySelector('.dn-mount');
 
-    let heroH = 0, gap = 0, startOffset = 0;
+    let heroH = 0, startOffset = 0;
     let ticking = false;
     let lastSettled = false;
 
     function measure() {
       heroTitle.style.transform = ''; // measure the un-shifted position
       heroH = hero.offsetHeight;
-      gap = Math.max(0, heroCtas.offsetTop - heroTitle.offsetTop - heroTitle.offsetHeight);
       const titleTop = heroTitle.getBoundingClientRect().top;
       const wheelBottom = dayNightMount.getBoundingClientRect().bottom;
       const safeLift = Math.max(0, titleTop - wheelBottom - 24);
@@ -170,7 +168,7 @@
       }
 
       const progress = Math.min(sy / (heroH * 1.9), 1);
-      const titleOffset = -startOffset + (startOffset + gap) * progress;
+      const titleOffset = -startOffset + startOffset * progress;
       heroTitle.style.transform = `translate3d(0, ${titleOffset}px, 0)`;
     }
 

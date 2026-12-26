@@ -748,11 +748,15 @@ body.night .crew-card:hover, body.night .crew-card:focus-visible { box-shadow: 1
   text-align: center;
   color: var(--ink);
 }
+.footer-connect { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px 32px; }
+.footer-connect .signup { flex: 0 1 460px; }
+.signup-title { display: block; margin-bottom: 10px; font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 0.5px; }
+.signup-note { margin-top: 12px; font-size: 0.9rem; opacity: 0.75; }
 .footer-socials {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 18px;
   padding: 8px 0 4px;
 }
 .footer-socials a {
