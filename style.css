@@ -235,7 +235,8 @@ section { max-width: 1080px; margin: 0 auto; padding: 50px 24px; }
   padding: 0;
   min-height: 92vh;
   display: flex; align-items: flex-end;
-  overflow: visible;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 @media (orientation: landscape) and (min-width: 700px) {
